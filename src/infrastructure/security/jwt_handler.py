@@ -12,7 +12,7 @@ SECRET_KEY = "FUTURA_VARIABLE_DE_ENTORNO"
 ALGORITHM = "HS256"
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="token")
-tokken_depends = Annotated[str, Depends(oauth2_scheme)]
+token_depends = Annotated[str, Depends(oauth2_scheme)]
 
 
 def get_token(data: dict):
@@ -23,13 +23,15 @@ def get_token(data: dict):
 
 
 
-def get_current_user(tokken: tokken_depends, session: db_session) -> User:
-    """aaaa"""
+def get_current_user(token: tokken_depends, session: db_session) -> User:
+    """
+    Obtiene el usuario autenticado y valida el token de acceso
+    """
 
     http_error = HTTPException(status_code=401, detail="No autorizado")
 
     try:
-        payload = jwt.decode(tokken, SECRET_KEY, algorithms=[ALGORITHM])
+        payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
         username = payload.get("sub")
         if username is None:
             raise http_error
@@ -42,4 +44,3 @@ def get_current_user(tokken: tokken_depends, session: db_session) -> User:
         raise http_error
         
     return user
-     

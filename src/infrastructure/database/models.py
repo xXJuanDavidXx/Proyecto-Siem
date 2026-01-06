@@ -43,7 +43,7 @@ class BaseAlerts(SQLModel):
     nivel: str # WARNING, CRITICAL
     status: bool
     timestamp: str
-    message: str ## PENSAR COMO SE DETERMINARIA EL MENSAJE
+    message: str ## Determinar el mensaje en base a la aplicacion que genero la alerta
 
 
 class Alerts(BaseAlerts, table=True):
@@ -51,8 +51,10 @@ class Alerts(BaseAlerts, table=True):
     host_id: int | None = Field(default=None, foreign_key="host.id")
     
     host: Host = Relationship(back_populates="alerts")
-    events: list["Event"] = Relationship(back_populates="alert")
-
+    events: list["Event"] = Relationship(back_populates="alert") # LAS ALERTAS VAN A TENER QUE PRIORIZARSE POR CRITICIDAD (tambien se tiene que investigar sobre la forma de clasificar los eventos.)
+    #Tambien creo conveniente pensar cada cuanto se genera una nueva alerta de un mismo tipo para evitar generar alertas repetidas un mismo dia
+    #Tambien creo conveniente pensar en como se va a manejar la eliminacion de alertas en caso de falso positivo.
+    #en caso de que el evento se resuelva, la alerta se desactiva.
 
 class Event(BaseEvent, table=True):
     id: int = Field(default=None, primary_key=True)

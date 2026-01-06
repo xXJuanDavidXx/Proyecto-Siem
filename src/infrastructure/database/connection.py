@@ -1,5 +1,5 @@
-from sqlmodel import create_engine, Session
-from fastapi import Depends
+from sqlmodel import SQLModel,create_engine, Session
+from fastapi import FastAPI, Depends
 from typing import Annotated
 
 url = "mysql+pymysql://root:@localhost:3306/hids"
@@ -11,6 +11,10 @@ def get_session():
         yield session
 
 
+def create_tables(app: FastAPI):
+    SQLModel.metadata.create_all(engine)
+    yield
+    
 
 
 db_session = Annotated[Session, Depends(get_session)]
