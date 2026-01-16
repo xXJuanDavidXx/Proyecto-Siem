@@ -1,5 +1,5 @@
 from sqlmodel import SQLModel, Field, Relationship
-
+from datetime import datetime
 
 ### Usuarios y hosts
 
@@ -19,8 +19,8 @@ class User(BaseUser, table=True):
 class BaseHost(SQLModel):
     hostname: str
     ip: str
-    created_at: str | None = Field(default=None)
-    last_seen: str | None = Field(default=None)
+    created_at: datetime | None = Field(default=None)
+    last_seen: datetime | None = Field(default=None)
     auth_token: str | None = Field(default=None) #PENSAR EN COMO MANEJAR ESTE TOKEN PARA QUE EL AGENTE SE PUEDA AUTENTICAR PARA INTERACTUAR CON LOS ENDPOINTS 
 
 class Host(BaseHost, table=True):
@@ -36,13 +36,13 @@ class BaseEvent(SQLModel):
     description: str # DESCRIPCION DEL EVENTO EN BASE A LA REGLA
     severity: str # SEVERIDAD DEL EVENTO (low/medium/high)
     origen: str # ORIGEN DE EL EVENTO, SNORT, FIL2BAN O OTRO (/etc/fail2ban/jail.conf)
-    timestamp: str
+    timestamp: datetime
     
 
 class BaseAlerts(SQLModel):
     nivel: str # WARNING, CRITICAL
     status: bool
-    timestamp: str
+    timestamp: datetime
     message: str ## Determinar el mensaje en base a la aplicacion que genero la alerta
 
 

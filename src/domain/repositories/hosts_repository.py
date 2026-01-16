@@ -8,18 +8,26 @@ class HostRepository(ABC):
     """
 
     @abstractmethod
-    def host_register(self, host: Host):
+    def host_register(self, host: Host) -> Host:
         """
         Registra un host y no devuelve nada
         """
         pass
 
+    
     @abstractmethod
     def get_all_hosts(self) -> list[Host]:
         """
         Obtiene todos los hosts 
         """
         pass
+    
+
+    @abstractmethod
+    def get_host_by_id(self, id: int) -> Host:
+        """Recibe un id y devuelve un host""" 
+        pass
+
 
     @abstractmethod 
     def update_host(self, host: Host) -> Host:
